@@ -1,0 +1,48 @@
+Act as a Lead UI/UX Engineer and Senior Flutter Architect (Android & Web). Build and refactor the real estate application so its visual rhythm, typography, and dashboard presentation match the editorial architectural showcase in the reference video—while keeping a glassy sidebar, multi-page routing, free-tier Firebase (Firestore only), and Ghanaian market localization.
+
+---
+
+### 1. VISUAL DIRECTION & GLASSY SIDEBAR (FROM REFERENCE VIDEO)
+- Editorial Luxury Aesthetic: Full-bleed architectural hero sections, warm lighting, crisp contrast, and bold condensed display headings layered over photography/assets.
+- Glassy Sidebar Navigation: Implement a translucent frosted-glass sidebar (`BackdropFilter` blur + semi-transparent surface + subtle border) on desktop/web (and a matching glassy drawer on mobile) for switching between routes without cluttering the canvas.
+- Scroll & Chapter Rhythm: Structure the dashboard into distinct editorial bands:
+  1. Full-bleed estate entrance hero banner with bold display title and quick CTA.
+  2. Narrative overview block introducing the gated community/development.
+  3. Split editorial feature cards (image paired with numbered architectural highlights/gestures).
+  4. Residence / Listing showcase rows & cards with hover/tap preview.
+  5. Booking / Viewing inquiry band and compact footer.
+- Strict Map/GPS Rule: NO full-screen map or persistent GPS viewport on the dashboard or home screen. Keep GPS/directions strictly behind a "Track Route / Get Directions" action inside a single property's details view.
+
+---
+
+### 2. MULTI-PAGE ROUTING & ROLE ACCESS (INSTANT ADMIN)
+- Explicit routes across dedicated screens: `/login`, `/register`, `/dashboard`, `/estates`, `/property/:id`, `/admin`.
+- Registration & Login (`/register`, `/login`):
+  - Role selector (`CLIENT` / `ADMIN`) on BOTH registration and login.
+  - Instant Admin Access: Selecting `ADMIN` writes `role: 'ADMIN'` (and active status) directly to `/users/{uid}` in Cloud Firestore with NO approval queues, lockouts, or "ask an existing administrator" screens.
+  - Route `ADMIN` straight to `/admin` (with a toggle to preview `/dashboard`) and `CLIENT` to `/dashboard`.
+
+---
+
+### 3. FREE FIREBASE TIER & LOCAL IMAGE ARCHITECTURE (ANDROID & WEB)
+- NO Firebase Storage bucket calls (zero billing dependency).
+- Store local asset/file paths in Cloud Firestore (e.g., `assets/images/estates/...`) alongside text metadata.
+- Provide a cross-platform image loader supporting Flutter Web and Android asset bundles with safe fallbacks.
+
+---
+
+### 4. GHANAIAN LOCALIZATION & END-TO-END FIRESTORE FLOW
+- Regions & Currency: East Legon, Cantonments, Airport Residential, Spintex, Osu, Kumasi Ahodwo, Sunyani, and Takoradi, with prices formatted in `GH₵` / `GHS`.
+- Firestore Collections:
+  - `/users/{uid}`: `name`, `email`, `role` (`ADMIN` | `CLIENT`).
+  - `/properties`: `title`, `area`, `priceGhs`, `description`, `imagePath`, `status` (`AVAILABLE` | `RESERVED`), `locationGps`.
+  - `/bookings`: `propertyId`, `clientName`, `clientPhone`, `preferredDate`, `status` (`PENDING`), `createdAt`.
+- Real-time `StreamBuilder` sync: Admin creates/edits/deletes listings and reviews client bookings immediately; clients browse and submit bookings end-to-end.
+
+---
+
+### 5. DELIVERABLES
+1. Clean Flutter router + glassy sidebar shell (`lib/widgets/glass_sidebar.dart`, `lib/main.dart`).
+2. Auth service & screens with instant `ADMIN` privileges and no lockouts.
+3. Editorial `DashboardScreen` with the gated entrance hero, regional pills, and Firestore-backed cards.
+4. `AdminScreen` with property form (local image path selector, GH₵ price, area, description) and live `/bookings` queue.
